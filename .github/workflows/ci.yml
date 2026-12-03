@@ -64,6 +64,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $parseTokens = $null
           $parseErrors = $null
-          $text = Get-Content windows/Install.ps1 -Raw -Encoding UTF8
-          [System.Management.Automation.Language.Parser]::ParseInput($text, [ref]$parseTokens, [ref]$parseErrors) | Out-Null
-          if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
+          foreach ($script in @('windows/Install.ps1', 'windows/Install-Capture.ps1', 'windows/Install-Capture-HW22-Trial.ps1')) {
+            $text = Get-Content $script -Raw -Encoding UTF8
+            [System.Management.Automation.Language.Parser]::ParseInput($text, [ref]$parseTokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
+          }

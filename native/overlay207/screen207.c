@@ -396,14 +396,18 @@ static void plan_capture(struct capture_plan *p, uint8_t *display, bool tall) {
             uint8_t *scroll = *(uint8_t **)(*(uint8_t **)(page + 36) + 4);
             bool full_page = coordinate(page, 0) == 0 && coordinate(page, 2) == 239 &&
                              coordinate(page, 3) == 239;
-            /* Themes has a list inside the window's otherwise static page. */
-            if (full_page && equal(name, "Themes")) {
+            /* A native list may scroll inside an otherwise static full page.
+             * Select its viewport by widget type and bounds in every language. */
+            if (full_page) {
                 uint8_t *list = child_next(scroll, NULL);
                 if (list && !(list[0x34] & 16) && (uintptr_t)signal_get(list) == 0x32655u &&
                     coordinate(list, 0) == 3 && coordinate(list, 2) == 236 &&
                     coordinate(list, 1) >= coordinate(page, 1) && coordinate(list, 3) <= coordinate(page, 3)) {
                     page = list;
                     scroll = *(uint8_t **)(*(uint8_t **)(page + 36) + 4);
+                    /* Keep the existing ASCII filename for localized Themes. */
+                    if (equal(name, "\xe4\xb8\xbb\xe9\xa2\x98") ||
+                        equal(name, "\xe4\xb8\xbb\xe9\xa1\x8c")) name = "Themes";
                 }
             }
             int bottom = coordinate(page, 3) + 1;

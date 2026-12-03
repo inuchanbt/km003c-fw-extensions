@@ -4,7 +4,7 @@
 
 ChargerLAB POWER-Z KM003Cの純正ファームウェアへ機能を追加する実験的な拡張集です。**QR表示・転送版**と**画面キャプチャ版**を、純正FWごとの対応情報と共通ソースで管理します。
 
-**対象は既知の純正FW 2.0.7です。** キャプチャ版はHW 2.1（ROM 4MB）とHW 2.3、QR版はHW 2.3に対応します。[対応表](docs/COMPATIBILITY.ja.md)を確認してください。
+**対象は既知の純正FW 2.0.7です。** キャプチャ版はHW 2.1／2.2（ROM 4MB）とHW 2.3、QR版はHW 2.3に対応します。[対応表](docs/COMPATIBILITY.ja.md)を確認してください。
 
 ## 版を選ぶ
 
@@ -15,13 +15,13 @@ ChargerLAB POWER-Z KM003Cの純正ファームウェアへ機能を追加する�
 
 **本体へ入れるファームウェアは別々です。** リポジトリをまとめても、本体上でQRとキャプチャを同時には有効にしません。
 
-キャプチャの実保存は、HW 2.3が**1472 KiB・上限96枚**、HW 2.1が**1 MiB・上限64枚**です。画像が大きければ先に容量が埋まります。USBに見える128 MiBはBMP展開用の仮想容量です。[キャプチャの操作仕様](docs/SCREEN-CAPTURE-207.ja.md)を参照してください。
+キャプチャの実保存は、HW 2.2／2.3が**1472 KiB・上限96枚**、HW 2.1が**1 MiB・上限64枚**です。画像が大きければ先に容量が埋まります。USBに見える128 MiBはBMP展開用の仮想容量です。[キャプチャの操作仕様](docs/SCREEN-CAPTURE-207.ja.md)を参照してください。
 
 新しい画像は `0001_MEASUREMENT02.BMP` のように起動ごとにまとまり、旧画像の名前は保持します。旧版や純正に戻す前に画像を退避し、本体に入っているキャプチャ版で保存画像を消去してください。
 
 ## Windowsへ導入
 
-- **キャプチャ版（HW 2.1／2.3）**。Windows x64 ZIPを展開して `Install.cmd` を起動します。統合版v1から更新する場合は、メニュー2で元の純正バックアップを指定します。画面表示は英語で、英日手順書を同梱しています。[v0.3.2をダウンロード](https://github.com/inuchanbt/km003c-fw-extensions/releases/tag/v0.3.2-fw2.0.7) · [日本語手順書](docs/INSTALL-CAPTURE-TRIAL.ja.md)
+- **キャプチャ版（HW 2.1／2.2／2.3）**。Windows x64 ZIPを展開します。更新時はメニュー2で元の純正バックアップを指定します。旧HW 2.2キットのバックアップも検証して取り込めます。英語は `Install.cmd`、簡体字中国語は `Install-zh-CN.cmd` で起動し、英日中の手順書を同梱しています。[v0.3.3をダウンロード](https://github.com/inuchanbt/km003c-fw-extensions/releases/tag/v0.3.3-fw2.0.7) · [日本語手順書](docs/INSTALL-CAPTURE-TRIAL.ja.md)
 - **QR版（HW 2.3）**。従来のWindows ZIPにある英日インストーラーを使います。[v0.3.1をダウンロード](https://github.com/inuchanbt/km003c-fw-extensions/releases/tag/v0.3.1-fw2.0.7) · [日本語手順書](docs/INSTALL.ja.md)
 
 導入と復旧に必要な個体データは、元の純正バックアップからPC上で作ります。インストーラーは未署名です。
@@ -53,7 +53,9 @@ python -m pdinfo serve
 
 ## 純正FWとプロジェクトのバージョン
 
-キャプチャ版 **v0.3.2** は純正FW **2.0.7** に対応します。両機種でThemesの一覧を最後の `purple` まで撮影できました。HW 2.3は240×296のBMPをUSBから取得し、HW 2.1では [@tomoca2](https://github.com/tomoca2) さんから試験版の更新、縦長撮影、復旧の成功報告がありました。
+キャプチャ版 **v0.3.3** は純正FW **2.0.7** と **HW 2.1／2.2／2.3** に対応します。実行ファイルと本体用部品は実機確認した3機種共通試験版v2と同一です。[@tomoca2](https://github.com/tomoca2) 氏がHW 2.1の導入とメニュー動作、foxchengzi氏がHW 2.2の更新、中国語／英語Themes縦長撮影、通常撮影、USB取り出しと消去を確認しました。提供されたHW 2.2のThemes BMPは240×296で `purple` まで全8項目を確認しました。HW 2.3は作者の実機で元のバックアップ、同一版の書き込み省略、通常起動、内部領域・ローダー・校正値の不変と、240×296のThemes撮影・USB取り出しを確認しました。今回のHW 2.3試験で新たな書き込み・復旧は行っていません。
+
+HW 2.1／2.3の本体部品はv0.3.2と同じで、中国語Themes修正の対象はHW 2.2です。HW 2.5は未対応です。実機検証とフィードバックに協力いただいたtomoca2氏とfoxchengzi氏に感謝します。確認範囲の詳細は[導入手順](docs/INSTALL-CAPTURE-TRIAL.ja.md)、正式版への変換は[作成スクリプト](tools/package_capture_release.py)を参照してください。
 
 HW 2.3の1台で0.3.1のキャプチャ部品を試し、Auto detectionの240×305 BMPをダイアログあり・なしの両方でUSBから取得しました。ダイアログとFW番号は各1回でした。以前の版では起動番号付きファイル名、48枚のUSBコピー、追加保存領域を確認済みです。Windows ZIPはオフラインで検証しています。[実機記録](docs/SCREEN-CAPTURE-BOOT-NUMBER.ja.md)
 

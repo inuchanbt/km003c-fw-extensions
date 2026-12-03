@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3 - Unified Screen Capture for HW 2.1 / 2.2 / 2.3
+
+- Add the qualified HW 2.2 backend to the common Windows installer for stock FW 2.0.7. Retain exact loader, complete internal-image, identity and backup checks; require 4 MB ROM confirmation on HW 2.1/2.2. HW 2.5 remains unsupported.
+- Reuse existing stock backups, including validated imports of the older HW 2.2 kit format. Identify supported prior builds by complete internal-image matching, and skip flash writes for the installed build.
+- Support Chinese as well as English Themes titles on HW 2.2, capturing all eight entries through `purple`. HW 2.1/2.3 native tools and runtime components stay unchanged from v0.3.2.
+- Include English and Simplified Chinese installer entry points and English, Japanese and Simplified Chinese guides. Native tools and extension components are byte-identical to the hardware-tested three-HW trial v2; only release banners, documentation and package metadata change.
+- HW 2.1: tomoca2 reported successful v2 installation and English/Chinese menu operation. HW 2.2: foxchengzi confirmed update, Chinese/English 240×296 Themes BMPs, normal capture, export and clearing. HW 2.3: the maintainer confirmed the original-backup path, same-build skip, restart, byte-preserved internal/loader/calibration data and a 240×296 Themes BMP exported through USB. No new HW 2.3 flash/restore was performed in this latest check.
+- Thanks to [tomoca2](https://github.com/tomoca2) and foxchengzi for hardware testing and feedback.
+
 ## 0.3.2 - Unified Screen Capture for HW 2.1 and HW 2.3
 
 - Capture the entire Themes list, from `blue` through `purple`, as one tall BMP.

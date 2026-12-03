@@ -1,0 +1,88 @@
+"""Translate only user-facing PowerShell strings for the private capture trial."""
+
+MESSAGES = {
+    "The package manifest is invalid.": "安装包清单无效。",
+    "The package manifest contains an invalid filename.": "安装包清单中的文件名无效。",
+    "Package file changed ($name). Extract the ZIP again into a new folder.": "安装包文件已发生变化（$name）。请将 ZIP 重新完整解压到新文件夹。",
+    "Missing required package file $name.": "安装包缺少必要文件 $name。",
+    "KM003C Screen Capture / stock FW 2.0.7 / HW 2.1 / 2.2 / 2.3 - PRIVATE TRIAL 2": "KM003C 屏幕截图 / 原厂 FW 2.0.7 / HW 2.1 / 2.2 / 2.3 - 内部测试版 v2",
+    "$Tool stopped with exit code $($result.Exit).": "$Tool 已停止，退出码为 $($result.Exit)。",
+    "Could not identify the meter. Connect one meter via its side USB port. If it shows USB SCREENSHOTS, disconnect and reconnect without holding any buttons.": "无法识别设备。请仅连接一台设备的侧面 USB 接口。如果屏幕显示 USB SCREENSHOTS，请拔线后不按任何按键重新连接。",
+    "The meter information has an unexpected format.": "设备信息格式异常。",
+    "Could not verify the meter information or physical USB port.": "无法确认设备信息或电脑的物理 USB 端口。",
+    "HW $hardware is unsupported.": "不支持 HW $hardware。",
+    "Specify an existing folder.": "请指定已有的文件夹。",
+    "Specify the path to an existing folder.": "请输入已有文件夹的路径。",
+    "Select the folder containing $Marker or its immediate parent.": "请选择包含 $Marker 的文件夹，或它的上一级文件夹。",
+    "This backup is incompatible with the supported KM003C profiles.": "此备份与支持的 KM003C 配置不匹配。",
+    "The meter must be in $RequiredMode mode for this step.": "此步骤要求设备处于 $RequiredMode 模式。",
+    "The hardware revision or USB port differs from the backup. Use the same meter and PC USB port used to make the backup.": "硬件版本或 USB 端口与备份不一致。请使用制作备份时的同一台设备及同一个电脑 USB 端口。",
+    "The meter identity differs from the backup.": "设备身份信息与备份不一致。",
+    "Check ROM capacity in Device information or POWER-Z Lab. Type ROM4MB only if it shows 4 MB": "请在设备信息或 POWER-Z Lab 中确认 ROM 容量，显示为 4 MB 时输入 ROM4MB",
+    "HW 2.1 / 2.2 require confirmation of 4 MB ROM.": "HW 2.1 / 2.2 需要确认 ROM 容量为 4 MB。",
+    "Unplug the side USB cable. When the screen goes dark, hold Exit only and reconnect to the same PC port. At BOOT Loader, release Exit and press Enter": "拔掉侧面 USB 线，屏幕熄灭后仅按住 Exit 接回同一个电脑 USB 端口。出现 BOOT Loader 后松开 Exit，再按回车",
+    "Choose an output location outside the existing stock backup.": "请选择原始备份文件夹以外的位置保存工作数据。",
+    "Logs and recovery data for this meter are stored at $path": "本次日志及设备专用恢复数据保存在 $path",
+    "The read-only verification did not complete.": "只读校验未完成。",
+    "Could not verify the DFU readback.": "无法确认 DFU 读取校验结果。",
+    "Internal flash differs from the approved HW 2.2 builds. Preserve the logs.": "内部闪存与已确认的 HW 2.2 版本不一致。请保留日志。",
+    "Full internal flash matches $(Split-Path -Leaf $matched[0]).": "内部闪存全部匹配 $(Split-Path -Leaf $matched[0])。",
+    "Internal flash did not match a single known HW 2.1 capture build.": "内部闪存无法唯一匹配已知的 HW 2.1 截图版本。",
+    "Full internal flash matches the previous build $(Split-Path -Leaf $matched[0]).": "内部闪存全部匹配旧版本 $(Split-Path -Leaf $matched[0])。",
+    "Full internal flash matches the previous build capture-0.3.1.": "内部闪存全部匹配旧版本 capture-0.3.1。",
+    "Enter the bundle folder used to install the current extension, or its parent": "请输入安装当前扩展时使用的 bundle 文件夹，或它的上一级文件夹",
+    "Internal flash does not match the supplied previous bundle.": "内部闪存与指定的旧版 bundle 不一致。",
+    "A failed flash can prevent the meter from starting. Save your backup and type $Word to continue": "刷写失败可能导致设备无法启动。请妥善保存备份，输入 $Word 继续",
+    "Flash operation canceled.": "已取消刷写。",
+    "Use 64-bit Windows and 64-bit Windows PowerShell.": "请使用 64 位 Windows 和 64 位 Windows PowerShell。",
+    "1  First install from stock firmware": "1  从原厂固件首次安装",
+    "2  Install or update using an existing backup": "2  使用已有备份安装或更新",
+    "3  Restore stock firmware": "3  恢复原厂固件",
+    "4  Identify connected meter (read-only)": "4  查看已连接设备的信息（只读）",
+    "5  Recover from known HW 2.1 QR remnants": "5  修复已知的 HW 2.1 旧 QR 扩展残留",
+    "6  Verify an existing backup and prepare files (offline)": "6  校验已有备份并生成安装及恢复文件（离线）",
+    "0  Exit": "0  退出",
+    "Select an operation": "请选择操作",
+    "Choose a number from 0 to 6.": "请输入 0 到 6 之间的数字。",
+    "Another instance of the capture installer is running.": "已有另一个截图安装程序正在运行。",
+    "Close MTools and any other installer. Leave both measurement ports empty, connect the side USB port only, then press Enter": "请关闭 MTools 及其他安装程序，两个测量端口均留空，仅连接侧面 USB 接口，然后按回车",
+    "KM003C HW $($meter.Hardware) / FW $($meter.Firmware) / $($meter.Mode)": "KM003C 硬件 $($meter.Hardware) / 固件 $($meter.Firmware) / 模式 $($meter.Mode)",
+    "For a first install, start the meter normally with unmodified stock FW 2.0.7.": "首次安装请先让设备以未修改的原厂 FW 2.0.7 正常启动。",
+    "Detected meter HW $($meter.Hardware) / serial $($meter.Serial)": "已识别设备 HW $($meter.Hardware) / 序列号 $($meter.Serial)",
+    "Type the displayed serial exactly to create the initial stock backup": "请完整输入显示的序列号，以创建首次原厂备份",
+    "The entered serial number did not match.": "输入的序列号不匹配。",
+    "Enter the original stock backup folder or its immediate parent": "请输入原始 stock 备份文件夹，或它的上一级文件夹",
+    "QR remnant recovery requires HW 2.1.": "旧 QR 残留修复仅适用于 HW 2.1。",
+    "Verify this is the backed-up meter on the same PC port, then type DFU to continue from BOOT Loader": "确认这是备份对应的设备，并连接在同一个电脑 USB 端口，然后输入 DFU 从 BOOT Loader 继续",
+    "DFU restore canceled.": "已取消从 DFU 继续操作。",
+    "Using stock backup $($record.Stock)": "使用原始备份 $($record.Stock)",
+    "HW $($record.Hardware) Screen Capture / Verified installation and recovery files at $bundle": "HW $($record.Hardware) 屏幕截图 / 已校验的安装及恢复文件位于 $bundle",
+    "Before restoring from capture firmware, copy out your BMPs, clear captures with the installed capture firmware, then start normally.": "恢复原厂固件前，请先导出所需 BMP，使用当前截图固件清除截图，确认成功后正常启动。",
+    "Copy any BMPs you want to keep before updating. You can keep the captures on the meter during an update.": "更新前请将需要保留的 BMP 复制到电脑。更新截图固件时可以保留设备内的截图。",
+    "Read-only verification result $($state.state)": "只读校验结果 $($state.state)",
+    "Known QR remnants were not verified for this meter and backup.": "未能确认此设备和备份包含已知的旧 QR 残留。",
+    "Type CLEARED if stock firmware is installed or capture storage is confirmed empty. If the meter cannot boot and you cannot verify storage, type EMERGENCY": "设备已运行原厂固件或已确认截图存储为空时，输入 CLEARED。设备无法启动且无法确认存储状态时，输入 EMERGENCY",
+    "Stock restore canceled.": "已取消恢复原厂固件。",
+    "Unknown data was detected within the writable flash region. Confirm the stock restore to recover this region from the backup.": "允许写入的闪存区域中存在未知数据。确认恢复原厂固件后，将从备份恢复该区域。",
+    "First install requires unmodified stock firmware.": "首次安装要求设备运行未修改的原厂固件。",
+    "This build is already installed. Skipping flash writes.": "已安装相同版本。跳过闪存写入。",
+    "Known QR remnants detected. Run menu option 5 before installing again.": "检测到已知的旧 QR 残留。请先执行菜单 5，再重新安装。",
+    "A stock restore is incomplete. Run menu option 3 to finish restoring stock firmware.": "原厂固件恢复尚未完成。请执行菜单 3 完成恢复。",
+    "The meter does not match the stock state required for a first install.": "设备状态与首次安装所需的原厂状态不一致。",
+    "Could not verify the installed firmware.": "无法确认当前安装的固件。",
+    "On the normal screen, press Left and Right together to capture. To copy BMPs, reconnect the side USB cable while holding only Left and Right.": "正常界面下同时按左右键截图。导出 BMP 时，拔线后仅按住左右键重新连接侧面 USB。",
+    "Verify that the stock screen and measurement functions have returned.": "请确认原厂界面及测量功能已恢复。",
+    "Operation stopped. Keep your backup and logs, and review the error before retrying.": "操作已停止。请保留备份和日志，确认错误原因后再操作。",
+}
+
+
+def translate(source):
+    for english, chinese in MESSAGES.items():
+        count = 0
+        for quote in ("'", '"'):
+            before, after = quote + english + quote, quote + chinese + quote
+            count += source.count(before)
+            source = source.replace(before, after)
+        if count != 1:
+            raise ValueError(f"Expected one UI string: {english}")
+    return source

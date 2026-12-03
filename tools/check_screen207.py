@@ -113,6 +113,7 @@ def main():
                         help='Use a sanitized native Auto detection snapshot with its existing dialog')
     parser.add_argument('--live-themes', action='store_true',
                         help='Replay a live Themes list and verify its clipped viewport is stitched')
+    parser.add_argument('--themes-title', help='Replace only the native window title in the Themes fixture')
     parser.add_argument('--extra-bank', action='store_true', help='Qualify and capture into the extra bank; requires --capture-only')
     parser.add_argument('--adapter-only', action='store_true', help='Exercise the final extra-bank page and erase boundary without capture')
     parser.add_argument('--capture-only', action='store_true', help='Check one native capture without the separate USB/erase models')
@@ -352,6 +353,18 @@ def main():
     if args.live_themes:
         assert args.tall and not args.capture_only
         restore_native_keypad()
+        if args.themes_title:
+            display = call(0x2a6a4)
+            win = call(0x34cd0, word(display + 0x48), 0)
+            assert word(win + 28) == 0x3c9f9
+            ext = word(win + 36)
+            assert bytes(cpu.mem_read(word(ext + 8), 7)) == b'Themes\0'
+            title = args.themes_title.encode('utf-8') + b'\0'
+            assert len(title) <= 128
+            cpu.mem_write(0x2100e000, title)
+            cpu.mem_write(ext + 8, struct.pack('<I', 0x2100e000))
+    elif args.themes_title:
+        parser.error('--themes-title requires --live-themes')
 
     # Run the exact native raw-GPIO chord predicates, which bypass LVGL.
     set_keys((27, 10)); assert call(0x9130) == 1
@@ -532,7 +545,10 @@ def main():
         # Each additional viewport contributes at most its page body. The
         # final view may clamp at the bottom; crop only the unseen tail.
         if args.live_themes:
-            assert payload[8:32].split(b'\0')[0] == b'THEMES'
+            title = args.themes_title or 'Themes'
+            expected_name = b'THEMES' if title in ('Themes', '主题', '主題') else bytes(
+                ord(c) for c in title.upper() if c.isascii() and c.isalnum())
+            assert payload[8:32].split(b'\0')[0] == expected_name
             assert height == 296 and len(frames) == 4
             # The stock list clips at row 236. Retain its lower margin once,
             # after adding the last 56 list rows from the second viewport.

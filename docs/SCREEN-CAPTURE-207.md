@@ -1,4 +1,4 @@
-# Screen capture — stock FW 2.0.7 / HW 2.3
+# Screen capture — stock FW 2.0.7 / HW 2.1 / 2.2 / 2.3
 
 [日本語](SCREEN-CAPTURE-207.ja.md)
 
@@ -12,13 +12,15 @@ The `screen` variant replaces QR display with lossless capture of the native GUI
 
 Exit + OK is a stock bootloader shortcut, not capture. Individual arrow presses can be delayed up to 150 ms to distinguish the chord. Native raw-button readers and the GUI reader both suppress the capture chord, while preserving watchdog refresh.
 
+HW 2.2 supports English and Chinese Themes titles. HW 2.1/2.3 use the unchanged v0.3.2 runtime; use English for their tall Themes capture.
+
 Tall capture supports full-width native window pages up to 240×2048. The header appears once; the original scroll position and scrollbar state are restored. Non-overflowing pages stay 240×240. Unsupported overflowing pages report LONG CAPTURE UNAVAILABLE. Dynamic content must match across both redraw passes; otherwise the reservation is not committed and DISPLAY CHANGED / RETRY is shown.
 
 ## Files and capacity
 
 New files have a minimum-four-digit boot group, an uppercase ASCII menu name and a shared minimum-two-digit capture sequence, e.g. `0001_MEASUREMENT02.BMP`. The first successful capture of a boot allocates a group; later captures in that boot reuse it. Export-only and capture-free boots allocate no group. Groups grow past 9999 up to 99999999 and reset when all captures are cleared; they do not identify connected equipment and are not unique across clears. Old records retain their original names. Spaces and punctuation are omitted, unidentified screens use SCREEN, and long menu names are shortened to fit the FAT long-name limit. File dates are fixed FAT metadata, not capture timestamps.
 
-Physical capture storage is **1472 KiB**, with a **96-file catalog limit**. A 16 KiB reservation per image allows 92 images in an otherwise empty bank layout; small records can share sectors. Large tall images and interrupted reservations consume more space, so 96 files are not guaranteed. Full storage does not overwrite old files.
+Physical capture storage on HW 2.2/2.3 is **1472 KiB**, with a **96-file catalog limit**. HW 2.1 uses **1 MiB and 64 files**; the region table below describes HW 2.2/2.3. A 16 KiB reservation per image allows 92 images in an otherwise empty HW 2.2/2.3 bank layout; small records can share sectors. Large tall images and interrupted reservations consume more space, so the file limit is not guaranteed. Full storage does not overwrite old files.
 
 The **128 MiB FAT16 volume is virtual**: it expands immutable compressed RGB565 records to top-down BMPs. It does not represent physical capture capacity. Windows writes, formatting and deletion are rejected as write-protected.
 
