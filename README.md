@@ -1,5 +1,7 @@
 # KM003C FW Extensions
 
+> From [PD240 Lab](https://pd240lab.com) — see the [KM003C connection & measurement guide](https://pd240lab.com/km003c/guide.en.html).
+
 English · [日本語](README.ja.md)
 
 Experimental extensions to the stock ChargerLAB POWER-Z KM003C firmware. This repository maintains **QR display/export** and **screen capture** variants together, with profiles for exact stock firmware builds.
